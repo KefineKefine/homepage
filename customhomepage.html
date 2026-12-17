@@ -98,40 +98,6 @@
         const dialogueElement = document.getElementById("dialogue");
         let i = 0;
         let t = 45; // og 45
-        
-        function fixBasicGrammar(input) {
-            if (!input || typeof input !== "string") return "";
-
-            let result = input
-                // 1. Insert a period and space when a lowercase letter is immediately followed by an uppercase letter (e.g., "followDon’t" -> "follow. Don’t")
-                .replace(/([a-z])([A-Z])/g, "$1. $2")
-                // 2. Collapse multiple spaces/tabs into a single space (preserves newlines)
-                .replace(/[ \t]+/g, " ")
-                // 3. Remove spaces before punctuation (. , ! ? ; : …)
-                .replace(/\s+([.,!?;:…])/g, "$1")
-                // 4. Ensure a single space after punctuation if followed directly by a letter or number
-                .replace(/([.,!?;:…])([A-Za-z0-9])/g, "$1 $2")
-                // 5. Trim leading and trailing whitespace
-                .trim();
-
-            // 6. Capitalize the very first character of the string
-            result = result.replace(/^[a-z]/, (char) => char.toUpperCase());
-
-            // 7. Capitalize the first letter after sentence-ending punctuation (. ! ?)
-            result = result.replace(/([.!?]\s+)([a-z])/g, (_, separator, char) => {
-                return separator + char.toUpperCase();
-            });
-
-            // 8. Capitalize standalone lowercase "i"
-            result = result.replace(/\bi\b/g, "I");
-
-            // 9. Add a period at the end if the text doesn't already end with punctuation
-            if (result.length > 0 && !/[.!?…]$/.test(result)) {
-                result += ".";
-            }
-
-            return result;
-        }
 
         function typeChar() {
             if (i < text.length) {
