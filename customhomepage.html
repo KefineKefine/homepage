@@ -1,0 +1,186 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Homepage</title>
+        <link rel="icon" type="image/png" href="images/U23Face.png">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <div >
+            
+            
+
+            <div class="centered-wrapper normal-ass-color" id="scrolling-pattern-container">
+                <div class="scrolling-pattern triangle" ></div>
+                <div class="panel4">
+
+                    <h1 class="gradient-text grand-text" id="dialogue"></h1>
+                    <div class="search-container">
+                        <p class="gradient-text" id="author"></p>
+                        <p class="gradient-text">Designed By Magnus Naidas : Ver 1.5</p>
+                        <!--
+                        <form action="https://www.bing.com/search" method="GET">
+                            <input autofocus class="gradient-text" type="text" name="q" placeholder="Whaddya lookin' for?" autocomplete="off" />
+                        </form>
+                        -->
+                    </div>
+                    
+                </div>
+                
+            </div>
+
+            <div class="normal-ass-color">
+
+                <div class="panel3 centered-wrapper" style="max-height: 25%">
+
+                    <a href="https://youtube.com" class="enlarge home-icon">
+                        <img src="images/Logo2.png" style="width: 100px;" alt="Youtube">
+                    </a>
+
+                    <a href="https://drive.google.com/drive/my-drive" class="enlarge home-icon">
+                        <img src="images/Logo3.png" style="width: 100px;" alt="Gdrive">
+                    </a>
+
+                    <a href="https://gemini.google.com/app" class="enlarge home-icon">
+                        <img src="images/gemini.png" style="width: 100px;" alt="ChatGPT">
+                    </a>
+
+                    <a href="https://docs.godotengine.org/en/stable/" class="enlarge home-icon">
+                        <img src="images/Logo5.png" style="width: 100px;" alt="GodotDocu">
+                    </a>
+
+                    <a href="https://www.canva.com/projects" class="enlarge home-icon">
+                        <img src="images/Logo6.png" style="width: 100px;" alt="Canva">
+                    </a>
+
+                </div>
+
+                <div class="panel3 centered-wrapper" style="max-height: 25%">
+
+                    <a href="https://ide.pythaverse.space/lbeditor/index.html" class="enlarge home-icon">
+                        <img src="images/Logo7.png" style="width: 100px;" alt="Leanbot">
+                    </a>
+
+                    <a href="https://itch.io/" class="enlarge home-icon">
+                        <img src="images/Logo8.png" style="width: 100px;" alt="Itch">
+                    </a>
+
+                    <a href="https://nxt.genyo.com.ph/myclass/enrolled_opti/class" class="enlarge home-icon">
+                        <img src="images/Logo9.png" style="width: 100px;" alt="Genyo">
+                    </a>
+
+                    <a href="https://www.w3schools.com/" class="enlarge home-icon">
+                        <img src="images/Logo10.png" style="width: 100px;" alt="W3S">
+                    </a>
+
+                    <a href="https://aternos.org/server/" class="enlarge home-icon">
+                        <img src="images/Logo11.png" style="width: 100px;" alt="Aternos">
+                    </a>
+
+                </div>
+
+                <div class="panel3 centered-wrapper" style="max-height: 25%">
+
+                </div>
+
+            </div>
+
+
+        </div>
+    </body>
+
+    <script>
+        //const text = "Microsoft Edge - Modified";
+        
+        let text = "Microsoft Edge - Modified";
+        const dialogueElement = document.getElementById("dialogue");
+        let i = 0;
+        let t = 45; // og 45
+        
+        function fixBasicGrammar(input) {
+            if (!input || typeof input !== "string") return "";
+
+            let result = input
+                // 1. Insert a period and space when a lowercase letter is immediately followed by an uppercase letter (e.g., "followDon’t" -> "follow. Don’t")
+                .replace(/([a-z])([A-Z])/g, "$1. $2")
+                // 2. Collapse multiple spaces/tabs into a single space (preserves newlines)
+                .replace(/[ \t]+/g, " ")
+                // 3. Remove spaces before punctuation (. , ! ? ; : …)
+                .replace(/\s+([.,!?;:…])/g, "$1")
+                // 4. Ensure a single space after punctuation if followed directly by a letter or number
+                .replace(/([.,!?;:…])([A-Za-z0-9])/g, "$1 $2")
+                // 5. Trim leading and trailing whitespace
+                .trim();
+
+            // 6. Capitalize the very first character of the string
+            result = result.replace(/^[a-z]/, (char) => char.toUpperCase());
+
+            // 7. Capitalize the first letter after sentence-ending punctuation (. ! ?)
+            result = result.replace(/([.!?]\s+)([a-z])/g, (_, separator, char) => {
+                return separator + char.toUpperCase();
+            });
+
+            // 8. Capitalize standalone lowercase "i"
+            result = result.replace(/\bi\b/g, "I");
+
+            // 9. Add a period at the end if the text doesn't already end with punctuation
+            if (result.length > 0 && !/[.!?…]$/.test(result)) {
+                result += ".";
+            }
+
+            return result;
+        }
+
+        function typeChar() {
+            if (i < text.length) {
+                const span = document.createElement("span");
+                span.textContent = text[i];
+                //span.classList.add("shake"); // small shake per character
+                dialogueElement.appendChild(span);
+                i++;
+                if (text[i] != " ") {
+                    setTimeout(typeChar, t); // speed (ms)
+                } else {
+                    setTimeout(typeChar, 0); // speed (ms)
+                }
+            }
+        }
+
+        async function getRandomQuote() {
+
+            const endpoint = "https://dummyjson.com/quotes/random";
+            const response = await fetch(endpoint);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error: ${response.status}`);
+            }
+
+            const payload = await response.json();
+            const quoteText = payload?.quote ?? "";
+            console.log("foundquote")
+            
+            text = (quoteText.trim());
+
+            typeChar();
+
+            const span = document.createElement("span");
+            span.textContent = "- " + payload?.author ?? "";
+            document.getElementById("author").appendChild(span)
+
+
+        }
+
+        // Assign the string to the HTML element
+        //text = randomString;
+        //text = getRandomQuote();
+
+        
+
+
+        
+
+        getRandomQuote();
+    </script>
+</html>

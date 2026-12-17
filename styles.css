@@ -1,0 +1,242 @@
+
+:root {
+    --tri-pan-speed: 80s;
+
+}
+
+/* Define animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Start lower */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Move to normal position */
+    }
+}
+
+@keyframes fadeInBlob {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.2;
+    }
+}
+
+@keyframes fast-pan {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 0% 0.5%; }
+    100% { background-position: 0% 0%; }
+  }
+
+@keyframes pan {
+    0% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 100% 0%;
+    }
+}
+
+@keyframes rotate {
+    from {
+      rotate: 0deg;
+    }
+    
+    50% {
+      scale: 1 1.2;
+    }
+    
+    to {
+      rotate: 720deg;
+    }
+  }
+
+body {
+    font-family: monospace;
+    margin: 0;
+    padding: 0;
+    background-color: #051309;
+    overflow: auto;
+    -ms-overflow-style: none; /* Hide scrollbar in IE and Edge */
+    scrollbar-width: none; /* Hide scrollbar in Firefox */
+    
+}
+
+a {
+    color:#bdffc8;
+
+}
+
+/* For WebKit browsers (Chrome, Safari) */
+::-webkit-scrollbar {
+    width: 0px; /* Width of the scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; /* Background of the scrollbar track */
+}
+
+::-webkit-scrollbar-thumb {
+    background: transparent; /* Color of the scrollbar thumb */
+}
+
+.centered-wrapper {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    background:
+        linear-gradient(to left, #00000055, #12111865);
+    background-blend-mode:darken;
+    height: 100%;
+    will-change: transform;
+    overflow: auto;
+}
+
+.tint {
+    background: linear-gradient(to right, rgb(187, 233, 198), rgb(159, 255, 194));
+}
+.tint img {
+    mix-blend-mode:saturation;
+}
+
+.normal-ass-color {
+    color: white;
+}
+
+.enlarge:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.brighten:hover {
+    filter: brightness(1.2);
+}
+
+.gradient-text {
+    background: linear-gradient(to right, rgb(187, 233, 198), rgb(159, 255, 194));
+    background-clip: text;
+    color: transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    filter: brightness(1);
+}
+
+.gradient-text:hover {
+    filter: brightness(1.3);
+}
+
+.grand-text {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: min(30px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.home-icon {
+    transition: transform 0.1s ease-out, box-shadow 0.5s ease, filter 0.3s ease;
+}
+
+.search-container {
+    font-family: monospace;
+}
+
+.search-container input[type="text"] {
+    width: 100%;
+    padding: 22px 40px 22px 16px;
+    border-radius: 16px;
+    border: 2px solid #1d4529;
+    outline: none;
+    font-size: 16px;
+    font-family: monospace;
+    transition: 0.2s;
+}
+
+.search-container input[type="text"]:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+    
+}
+
+.panel3 {
+    padding: 20px;
+    padding-left: 50px;
+    padding-right: 50px;
+    background-image: radial-gradient(100% 100% at 100% 0, rgba(0, 0, 0, 0.5) 0,rgba(0, 0, 0, 0.5) 100%);
+    color: rgb(224, 255, 234);
+    border-radius: 10px;
+    outline: dotted;
+    outline-color: #0000003c;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.panel4 {
+    padding: 20px;
+    padding-left: 50px;
+    padding-right: 50px;
+    background-image: radial-gradient(100% 100% at 100% 0, rgba(0, 0, 0, 0.5) 0,rgba(0, 0, 0, 0.5) 100%);
+    color: rgb(224, 255, 234);
+    border-radius: 10px;
+    outline: dotted;
+    outline-color: #0000003c;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    max-width: 70%;
+}
+
+#scrolling-pattern-container {
+    background: radial-gradient(rgb(var(#151e18)), rgb(var(#18211a)));
+    overflow: hidden;
+    position: relative;
+    min-height: 100%;
+}
+
+.scrolling-pattern-gradient {
+    background: radial-gradient(circle, transparent 0%, #0c110e);
+    position:absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+    z-index: -3;
+}
+
+.scrolling-pattern {
+    background-size: 10%;
+    position: absolute;
+    left: 50%;
+    top: 0px;
+    translate: -50% 0%;
+    z-index: -4;
+    height: 100%;
+    width: 100%;
+    min-width: 1200px;
+    opacity: 0.7;
+    will-change: background-position;
+    /*filter: blur(3px);
+  
+    /* Step 1: Fast pan (only 0.5s, with gradual ease-out) */
+    animation: fast-pan 0.5s ease-in-out 1;
+  
+    /* Step 2: Normal pan starts after 0.5s */
+    animation: fast-pan 0.5s ease-in-out 1, pan var(--tri-pan-speed, 180s) linear infinite 0.5s;
+}
+
+.triangle {
+    background-image: url("images/triangle-pattern.png");
+}
+
+@media (max-width: 650px) {
+    #to-change {
+        display: inline-block;
+    }
+
+    #button-container {
+        visibility: hidden;
+    }
+
+    
+}
